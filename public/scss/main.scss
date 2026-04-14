@@ -1,0 +1,342 @@
+@use "sass:meta";
+@use "sass:map";
+
+// Fonts
+@import "/fonts/fonts.css";
+@import "/fonts/font-icons.css";
+
+// CSS
+@import "/css/bootstrap.min.css";
+@import "/css/swiper-bundle.min.css";
+@import "/css/animate.css";
+@include meta.load-css("app.scss");
+
+.login-wrap::before,
+.login-wrap::after,
+.left::before,
+.left::after {
+  display: none !important;
+  content: none !important;
+  border: none !important;
+}
+
+// Map of characters to hues for consistent colors
+$char-hues: (
+  "A": 0,
+  "B": 20,
+  "C": 40,
+  "D": 60,
+  "E": 80,
+  "F": 100,
+  "G": 120,
+  "H": 140,
+  "I": 160,
+  "J": 180,
+  "K": 200,
+  "L": 220,
+  "M": 240,
+  "N": 260,
+  "O": 280,
+  "P": 300,
+  "Q": 320,
+  "R": 340,
+  "S": 10,
+  "T": 30,
+  "U": 50,
+  "V": 70,
+  "W": 90,
+  "X": 110,
+  "Y": 130,
+  "Z": 150
+);
+
+@function char-to-color($char) {
+  $char: to-upper-case(str-slice($char, 1, 1));
+  $hue: map.get($char-hues, $char) or 0; // Default to 0 if char not found
+  @return hsl($hue, 70%, 60%); // Vibrant color
+}
+
+// Avatar styles
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &[data-char="A"], &[data-char="B"], &[data-char="C"], &[data-char="D"],
+  &[data-char="E"], &[data-char="F"], &[data-char="G"], &[data-char="H"],
+  &[data-char="I"], &[data-char="J"], &[data-char="K"], &[data-char="L"],
+  &[data-char="M"], &[data-char="N"], &[data-char="O"], &[data-char="P"],
+  &[data-char="Q"], &[data-char="R"], &[data-char="S"], &[data-char="T"],
+  &[data-char="U"], &[data-char="V"], &[data-char="W"], &[data-char="X"],
+  &[data-char="Y"], &[data-char="Z"] {
+    background-color: char-to-color(attr(data-char));
+  }
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Modern dropdown styles
+.modern-dropdown {
+  min-width: 180px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 8px 0;
+  background-color: #fff;
+  overflow: hidden;
+  animation: dropdownFade 0.2s ease-in-out;
+
+  .dropdown-item {
+    padding: 10px 16px;
+    font-size: 14px;
+    color: #333;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #f0f4ff;
+      color: #1a73e8;
+    }
+
+    &:active {
+      background-color: #e6efff;
+    }
+  }
+
+  .dropdown-user-name {
+    padding: 10px 16px;
+    font-size: 14px;
+    color: #555;
+    font-weight: 600;
+    cursor: default;
+    background-color: #f8f9fa;
+
+    &:hover {
+      background-color: #f8f9fa;
+      color: #555;
+    }
+  }
+}
+
+// Customer info styles
+.customer-info {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  .customer-name {
+    color: #1a73e8;
+    font-weight: 600;
+  }
+
+  .btn-clear-customer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #dc3545;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #c82333;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.3);
+    }
+  }
+}
+
+// Cart options styles
+.cart-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+
+  .quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    input {
+      width: 60px;
+      padding: 5px;
+      font-size: 14px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      text-align: center;
+    }
+  }
+
+  .size-selector {
+    select {
+      width: 100%;
+      padding: 5px;
+      font-size: 14px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+  }
+}
+
+// Dropdown animation
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Existing styles
+.nav-icon-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+}
+
+.count-box {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #1a73e8;
+  color: #fff;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+/* Color swatch styles */
+.list-color-product {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list-color-item {
+  position: relative;
+  cursor: pointer;
+  width: 35px;
+  height: 35px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.list-color-item.active {
+  border-color: #000;
+}
+
+.swatch-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.list-color-item .tooltip {
+  visibility: hidden;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.list-color-item:hover .tooltip {
+  visibility: visible;
+}
+
+/* Size select styles */
+.size-select, .color-select {
+  margin-bottom: 12px;
+}
+
+.size-item {
+  cursor: pointer;
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.size-item.active {
+  border-color: #000;
+  background-color: #f5f5f5;
+}
+.flat-spacing-sm {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.text-theme {
+  color: #a22433;
+}
+.bg-theme {
+  background: #a22433;
+  color: white;
+}
+.active {
+  .page-link {
+    background: #a22433;
+    color: white;
+    border-color: #a22433;
+  }
+  .page-link:hover {
+    background: #a33a47;
+    color: white;
+  }
+}
+.page-link {
+  color: #a22433;
+}
+.page-link:hover {
+  color: #a33a47;
+}

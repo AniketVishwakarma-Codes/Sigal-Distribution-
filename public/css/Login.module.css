@@ -1,0 +1,66 @@
+/* styles/Login.module.css */
+
+/* Container for login page */
+.login-wrap {
+  display: flex;
+  justify-content: center; /* Center the login form */
+  align-items: center;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Input fields for the login form */
+.input-password,
+input[type="email"] {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+/* Forgot password button */
+.font-2.text-button.forget-password.link {
+  font-size: 14px;
+  color: #007bff;
+  text-decoration: none;
+}
+
+.font-2.text-button.forget-password.link:hover {
+  text-decoration: underline;
+}
+
+/* Login submit button */
+.tf-btn.btn-fill {
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.tf-btn.btn-fill:hover {
+  background-color: #0056b3;
+}
+
+/* Styling for "Register" link */
+.text-center h5 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.text-center .btn-link {
+  font-size: 14px;
+  color: #007bff;
+}
+
+.text-center .btn-link:hover {
+  text-decoration: underline;
+}

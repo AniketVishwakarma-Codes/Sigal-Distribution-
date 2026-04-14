@@ -1,0 +1,23 @@
+.phone-input-container {
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.phone-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.phone-input-button {
+  border: 1px solid #ccc;
+  border-radius: 4px 0 0 4px;
+}
+
+.phone-input-dropdown {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
